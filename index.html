@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Someone Special ❤️</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      margin-top: 60px;
+      background: #fff0f5;
+    }
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+    .no {
+      background: #555;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2 id="question">Hey sweetie ❤️ I have something for you, want to seee? 😏</h2>
+
+<div id="buttons">
+  <button class="yes" onclick="yes()">Yes ❤️</button>
+  <button class="no" onclick="no()">No ❌</button>
+</div>
+
+<script>
+let step = 0;
+
+function yes() {
+  step++;
+
+  if(step === 1){
+    document.getElementById("question").innerText = "You sure? 👀";
+    document.getElementById("buttons").innerHTML =
+      '<button class="yes" onclick="yes()">Yes 😌</button>' +
+      '<button class="yes" onclick="yes()">Yes 😏</button>';
+  }
+
+  else if(step === 2){
+    document.getElementById("question").innerText = "First promise me after this you will send me some cute pics of yours 😌";
+    document.getElementById("buttons").innerHTML =
+      '<button class="yes" onclick="yes()">Promise ❤️</button>';
+  }
+
+  else if(step === 3){
+    document.getElementById("question").innerText = "Today is a very special day for you 🎂";
+    document.getElementById("buttons").innerHTML =
+      '<button class="yes" onclick="yes()">Continue 😏</button>';
+  }
+
+  else if(step === 4){
+    document.body.innerHTML = `
+      <h1>🎂 HAPPY BIRTHDAY ❤️</h1>
+      <p>Happy birthday to my fav. person of all times 💖</p>
+      <p>My dear cutie Palak 😌</p>
+      <p>Lots of love ❤️</p>
+    `;
+  }
+}
+
+function no() {
+  document.body.innerHTML = `
+    <h1>❌ Rejected 😤</h1>
+    <p>Only special people allowed 😏</p>
+  `;
+}
+</script>
+
+</body>
+</html>
